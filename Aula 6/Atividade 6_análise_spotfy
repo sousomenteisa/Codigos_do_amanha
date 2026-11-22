@@ -1,0 +1,97 @@
+#Importação da biblioteca Pandas
+import pandas as pd
+
+#Leitura do arquivo como csv
+data = pd.read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-01-21/spotify_songs.csv')
+
+#Fazer cópia do arquivo 
+df = data.copy()
+
+#Extrair primeiras infos e extrair linhas
+df.head(5)
+df.info()
+
+#Criando uma lista de colunas e atribuindo ao Data Frame
+df_selecao = ["track_id", "track_name", "track_artist", "track_popularity", "track_album_id", "track_album_name", "danceability", "playlist_genre", 'track_album_release_date', "duration_ms"]
+
+#Aplicando filtro
+df_filtro = df[df_selecao]
+print(df_filtro.head(10))
+
+#Seleção + filtro por artista
+artistas = ['Billie Eilish', 'Miley Cyrus', 'Justin Bieber', 'Chance Peña', 'Marron 5']
+df_filtro = df_filtro[df_filtro['track_artist'].isin(artistas)]
+print(df_filtro.head(10))
+
+#Filtro apenas 1 artista
+df_filtro_artista_unico = df_filtro[df_filtro['track_artist'] == "Justin Bieber"]
+print(df_filtro_artista_unico.head(10))
+
+#filtro por gênero
+df_filtro_espec = df_filtro[df_filtro["playlist_genre"] == "rock"]
+print(df_filtro_espec.head())
+print(df_filtro_espec["track_artist"])
+
+#Filtro por data - valores anteriores 2019
+df_filtro = df_filtro[df_filtro['track_album_release_date'] < "2019-01-01"] 
+print(df_filtro.head())
+
+#Filtro por data - valores entre 2018 e 2019
+df_filtro = df_filtro[(df_filtro["track_album_release_date"] < "2019-01-01") &
+                    (df_filtro['track_album_release_date'] > "2017-12-31")]
+print(df_filtro)
+
+#classificação de valores com colunas selecionadas
+df_filtro = df_filtro[['track_name', 'track_artist', 'track_popularity', "duration_ms"]].sort_values(by="track_popularity", ascending=False)
+print(df_filtro.head())
+
+#Filtrando valores por maior duracao
+df_tracks_maior_duracao = df_filtro.sort_values(by="duration_ms", ascending=False)
+print(df_tracks_maior_duracao.head())
+
+#convertendo duracao para minutos
+df_tracks_maior_duracao['duration_min'] = (df_tracks_maior_duracao['duration_ms'] / 1000 / 60).round(2)
+df_tracks_maior_duracao = df_tracks_maior_duracao[['track_name', 'track_artist', 'duration_ms', 'duration_min']].head(10)
+print(df_tracks_maior_duracao)
+
+#Exibindo a media de popularidae por artista
+df_selecao_2 = ["track_id", "track_name", "track_artist", "track_popularity", "track_album_id", "track_album_name", "danceability", "playlist_genre", 'track_album_release_date', "duration_ms"]
+df_filtro_2 = df[df_selecao_2]
+artistas = ['Billie Eilish', 'Miley Cyrus', 'Justin Bieber', 'Chance Peña', 'Maroon 5', 'Lady Gaga']
+df_filtro_2 = df_filtro_2[df_filtro_2['track_artist'].isin(artistas)]
+media_pop = df_filtro_2.groupby('track_artist')[['track_popularity']].mean()
+media_pop = media_pop.sort_values(by="track_popularity", ascending=False)
+print(media_pop.head(10))
+df_tracks_maior_duracao = df_filtro_2.sort_values(by="duration_ms", ascending=False)
+print(df_tracks_maior_duracao.head())
+
+# Use join no df principal para adicionar a nova coluna
+df_final_com_popularidade = df_filtro_2.join(media_pop, on='track_artist', rsuffix='_media')
+df_final_com_popularidade.head(10)
+print(df_final_com_popularidade)
+
+#Salvando o resultado do group_by em um DataFrame
+media_pop = df_tracks_maior_duracao.groupby('track_artist')['track_popularity'].mean().reset_index()
+
+# Unindo os DataFrames
+df_final_com_popularidade_merge = pd.merge(
+    df_filtro_2,
+    media_pop,
+    on='track_artist',
+    how='left',
+    validate='many_to_one',
+    suffixes=('', '_media')
+)
+
+print(df_final_com_popularidade_merge[
+    ["track_artist", "track_popularity", "track_popularity_media"]
+])
+
+#Exportando para csv
+df_final_com_popularidade_merge.to_csv('popularidade_final.csv', index=False)
+
+#Exportando para .xlsx
+df_final_com_popularidade_merge.to_excel('popularidade_final.xlsx', sheet_name='Dados', index=False)
+
+
+
