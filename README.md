@@ -1,6 +1,5 @@
 Códigos do Amanhã
 
-Sobre o projeto
 Este repositório reúne meus estudos, exercícios e projetos desenvolvidos durante minha participação no programa Códigos do Amanhã, 
 uma iniciativa de formação em tecnologia promovida pelo EBANX em parceria com a How Bootcamps.
 
