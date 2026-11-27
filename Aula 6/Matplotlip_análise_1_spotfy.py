@@ -14,7 +14,6 @@ print(data.info())
 #Nível intermediário
 #Gráfico de dispersão (Scatter Plot)
 
-
 #Problema:
 
 #Você foi contratado para investigar se existe alguma relação entre a popularidade das músicas e suas características emocionais.
@@ -31,9 +30,9 @@ print(data.info())
    #- Legenda, se necessária.
    #- Transparência nos pontos (alpha).
 #Perguntas que você precisa responder:
-#- Existe uma tendência de músicas mais alegres serem mais populares?
-#- Os pontos estão concentrados em alguma região?
-#- Existem músicas muito populares com baixa valência?
+#- Existe uma tendência de músicas mais alegres serem mais populares? Não exatamente. No gráfico as variáveis de apresentaram extretamente dispersas.
+#- Os pontos estão concentrados em alguma região? Não, eles estão extremamente dispersos.
+#- Existem músicas muito populares com baixa valência? Existem! Na realidade, muitas músicas extremamente populares, se apresentaram com uma valência abaixo de 0.6
 
 #Iniciando seleção Análise 1:
 selecao_colunas = ['track_name', 'track_id', 'track_artist', 'track_popularity', 'valence']
