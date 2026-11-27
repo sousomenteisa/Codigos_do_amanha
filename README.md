@@ -34,6 +34,6 @@ Objetivo
 Consolidar conhecimentos em programação e dados por meio da prática, desenvolver autonomia na resolução de problemas e construir 
 uma base técnica para atuar profissionalmente na área de Dados e Engenharia de Dados.
 
-Status: Em desenvolvimento 📚
+Status: Em desenvolvimento
 
 Este repositório será atualizado continuamente conforme meu avanço na formação.
